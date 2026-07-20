@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   DESIGN SYSTEM — HOTEL GUEST SUPPLYS
+   Primary: Cream  |  Secondary: Terracotta  |  Accent: Maroon
+   ═══════════════════════════════════════════════════════════ */
+:root {
+--primary:#008342;
+--secondary:#fefede;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: black;
+
+}
+
+h1 { font-size: 46px; font-weight: 800; line-height: 1.10; letter-spacing: -0.03em; }
+h2 { font-size: 26px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.30; }
+h4 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+h5, h6 { font-size: 14px; font-weight: 500; line-height: 1.40; }
+strong { font-weight: 700; }
+
+/* ─── Scrollbar (global) ─── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--secondary); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover {   background: var(--secondary);}
+
+
