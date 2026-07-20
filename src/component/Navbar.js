@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import { 
   Users, 
   Tag, 
@@ -103,26 +104,39 @@ export default function Navbar() {
   return (
     <div className="w-full sticky top-0 z-50">
       {/* Announcement Bar */}
-      <div className="bg-[var(--primary)] overflow-hidden whitespace-nowrap h-9 flex items-center relative">
-        <div className="marquee-track flex items-center gap-2 absolute whitespace-nowrap">
-          <Car className="text-white w-4 h-4" />
-          <span className="text-white text-sm font-medium">
-            Special Summer Sale! Get up to 30% off on all international bookings. Use code: TRAVEL2026
-          </span>
+      <div className="bg-[var(--primary)] overflow-hidden h-9 flex items-center relative w-full">
+        <div className="marquee-container flex whitespace-nowrap w-full">
+          <div className="marquee-track flex items-center gap-2 px-4 shrink-0">
+            <Car className="text-white w-4 h-4" />
+            <span className="text-white text-sm font-medium">
+              Special Summer Sale! Get up to 30% off on all international bookings. Use code: TRAVEL2026
+            </span>
+          </div>
+          <div className="marquee-track flex items-center gap-2 px-4 shrink-0" aria-hidden="true">
+            <Car className="text-white w-4 h-4" />
+            <span className="text-white text-sm font-medium">
+              Special Summer Sale! Get up to 30% off on all international bookings. Use code: TRAVEL2026
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Main Bar */}
       <div className="bg-white w-full border-b border-gray-100">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 px-4 py-3">
-          {/* Logo */}
+          {/* Logo with Next.js Link and Text Brand */}
           <div className="flex items-center shrink-0">
-            <img src="/logo.svg" alt="Logo" className="h-10 w-auto" />
+            <Link 
+              href="/" 
+              className="text-2xl font-extrabold tracking-tight text-[var(--primary)] select-none hover:opacity-90 transition-opacity"
+            >
+              Smira Club
+            </Link>
           </div>
 
           {/* Search Box */}
           <div className="hidden md:flex flex-1 max-w-md mx-4">
-            <div className="flex items-center w-full border border-gray-300 rounded-md px-3 py-2 gap-2 focus-within:ring-2 focus-within:ring-primary/50">
+            <div className="flex items-center w-full border border-gray-300 rounded-md px-3 py-2 gap-2 focus-within:ring-2 focus-within:ring-[var(--primary)]/50">
               <input
                 type="text"
                 placeholder="Search trips, destinations..."
@@ -139,14 +153,14 @@ export default function Navbar() {
               <span>+91 98765 43210</span>
             </div>
             
-            <button className="bg-[var(--primary)] text-white text-sm font-semibold px-4 py-2 rounded-md flex items-center gap-2">
+            <button className="bg-[var(--primary)] text-white text-sm font-semibold px-4 py-2 rounded-md flex items-center gap-2 hover:brightness-95 transition-all">
               <User className="w-4 h-4" />
               <span>Login</span>
             </button>
 
             {/* Mobile Hamburger */}
             <button
-              className="md:hidden text-2xl text-gray-700"
+              className="md:hidden text-2xl text-gray-700 focus:outline-none"
               onClick={() => setMobileOpen(!mobileOpen)}
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -188,9 +202,9 @@ export default function Navbar() {
                   {item.sub.map((s, sIdx) => (
                     <div
                       key={sIdx}
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 cursor-pointer transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer transition-colors"
                     >
-                      <span className="text-gray-500">{s.icon}</span>
+                      <span className="text-gray-400">{s.icon}</span>
                       <span>{s.label}</span>
                     </div>
                   ))}
@@ -203,7 +217,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="bg-primary w-full md:hidden max-h-[70vh] overflow-y-auto">
+        <div className="bg-[var(--primary)] w-full md:hidden max-h-[70vh] overflow-y-auto">
           {menuData.map((item, idx) => (
             <div key={idx} className="border-b border-white/10">
               <button
@@ -234,7 +248,7 @@ export default function Navbar() {
                   {item.sub.map((s, sIdx) => (
                     <div
                       key={sIdx}
-                      className="flex items-center gap-3 px-8 py-2.5 text-sm border-b border-gray-50 last:border-0"
+                      className="flex items-center gap-3 px-8 py-2.5 text-sm text-gray-700 border-b border-gray-50 last:border-0"
                     >
                       <span className="text-gray-400">{s.icon}</span>
                       <span>{s.label}</span>
@@ -248,16 +262,19 @@ export default function Navbar() {
       )}
 
       <style>{`
+        .marquee-container {
+          display: flex;
+          width: max-content;
+        }
         .marquee-track {
-          left: -100%;
-          animation: marqueeMove 15s linear infinite;
+          animation: marqueeMove 25s linear infinite;
         }
         @keyframes marqueeMove {
-          from {
-            left: -100%;
+          0% {
+            transform: translateX(0%);
           }
-          to {
-            left: 100vw;
+          100% {
+            transform: translateX(-100%);
           }
         }
       `}</style>
