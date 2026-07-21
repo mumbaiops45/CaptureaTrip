@@ -27,60 +27,93 @@ import {
   Menu,
   X,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  MapPin
 } from "lucide-react";
+
+// Helper function to create URL slugs
+const convertToSlug = (text) => text.toLowerCase().replace(/\s+/g, "-");
+
+// Unique destinations extracted from your trips array
+const destinations = [
+  "Singapore",
+  "Almaty",
+  "Egypt",
+  "Northern Lights",
+  "Georgia",
+  "Cambodia",
+  "Malaysia",
+  "Baku",
+  "Oman",
+  "Philippines",
+  "Dubai"
+];
 
 const menuData = [
   {
     label: "Group Trips",
     icon: <Users className="w-4 h-4" />,
+    href: "/group-trips",
     sub: [
-      { label: "International Trips", icon: <Plane className="w-4 h-4" /> },
-      { label: "Domestic Trips", icon: <Home className="w-4 h-4" /> },
+      { label: "International Trips", icon: <Plane className="w-4 h-4" />, href: "/group-trips/international" },
+      { label: "Domestic Trips", icon: <Home className="w-4 h-4" />, href: "/group-trips/domestic" },
     ],
   },
   {
     label: "Deals",
     icon: <Tag className="w-4 h-4" />,
-    sub: [{ label: "Northern Lights Early Bird", icon: <Sparkles className="w-4 h-4" /> }],
+    href: "/deals",
+    sub: [
+      { label: "Northern Lights Early Bird", icon: <Sparkles className="w-4 h-4" />, href: "/deals/northern-lights-early-bird" }
+    ],
   },
   {
     label: "Travel Styles",
     icon: <Compass className="w-4 h-4" />,
+    href: "/travel-styles",
     sub: [
-      { label: "Bike Trips", icon: <Bike className="w-4 h-4" /> },
-      { label: "Spiritual Trips", icon: <Milestone className="w-4 h-4" /> },
-      { label: "The Match Maker", icon: <Heart className="w-4 h-4" /> },
-      { label: "Wellness Retreats", icon: <Smile className="w-4 h-4" /> },
-      { label: "Treks", icon: <Mountain className="w-4 h-4" /> },
+      { label: "Bike Trips", icon: <Bike className="w-4 h-4" />, href: "/travel-styles/bike-trips" },
+      { label: "Spiritual Trips", icon: <Milestone className="w-4 h-4" />, href: "/travel-styles/spiritual-trips" },
+      { label: "The Match Maker", icon: <Heart className="w-4 h-4" />, href: "/travel-styles/match-maker" },
+      { label: "Wellness Retreats", icon: <Smile className="w-4 h-4" />, href: "/travel-styles/wellness-retreats" },
+      { label: "Treks", icon: <Mountain className="w-4 h-4" />, href: "/travel-styles/treks" },
     ],
   },
   {
     label: "Upcoming Group Trips",
     icon: <Briefcase className="w-4 h-4" />,
-    sub: null,
+    href: "/upcoming-trips",
+    // Dynamically maps destination routes
+    sub: destinations.map((dest) => ({
+      label: dest,
+      icon: <MapPin className="w-4 h-4" />,
+      href: `/destinations/${convertToSlug(dest)}`,
+    })),
   },
   {
     label: "Weekend Trip",
     icon: <Car className="w-4 h-4" />,
+    href: "/weekend-trips",
     sub: null,
   },
   {
     label: "Customised Trips",
     icon: <Globe className="w-4 h-4" />,
+    href: "/customised-trips",
     sub: [
-      { label: "International Trips", icon: <Plane className="w-4 h-4" /> },
-      { label: "Domestic Trips", icon: <Home className="w-4 h-4" /> },
-      { label: "Corporate Trips", icon: <School className="w-4 h-4" /> },
+      { label: "International Trips", icon: <Plane className="w-4 h-4" />, href: "/customised-trips/international" },
+      { label: "Domestic Trips", icon: <Home className="w-4 h-4" />, href: "/customised-trips/domestic" },
+      { label: "Corporate Trips", icon: <School className="w-4 h-4" />, href: "/customised-trips/corporate" },
     ],
   },
   {
     label: "More about us",
     icon: <Info className="w-4 h-4" />,
+    href: "/about-us",
     sub: [
-      { label: "About CAT", icon: <Building className="w-4 h-4" /> },
-      { label: "News and Press", icon: <Newspaper className="w-4 h-4" /> },
-      { label: "Reviews", icon: <Star className="w-4 h-4" /> },
+      { label: "About CAT", icon: <Building className="w-4 h-4" />, href: "/about-us/about-cat" },
+      { label: "News and Press", icon: <Newspaper className="w-4 h-4" />, href: "/about-us/news-and-press" },
+      { label: "Reviews", icon: <Star className="w-4 h-4" />, href: "/about-us/reviews" },
     ],
   },
 ];
@@ -124,7 +157,7 @@ export default function Navbar() {
       {/* Main Bar */}
       <div className="bg-white w-full border-b border-gray-100">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 px-4 py-3">
-          {/* Logo with Next.js Link and Text Brand */}
+          {/* Logo */}
           <div className="flex items-center shrink-0">
             <Link 
               href="/" 
@@ -191,22 +224,27 @@ export default function Navbar() {
               onMouseEnter={() => item.sub && setOpenIndex(idx)}
               onMouseLeave={() => item.sub && setOpenIndex(null)}
             >
-              <button className="flex items-center gap-2 text-white text-sm font-medium px-4 py-3 whitespace-nowrap opacity-90 hover:opacity-100 transition-opacity">
+              <Link
+                href={item.href}
+                className="flex items-center gap-2 text-white text-sm font-medium px-4 py-3 whitespace-nowrap opacity-90 hover:opacity-100 transition-opacity"
+              >
                 {item.icon}
                 <span>{item.label}</span>
                 {item.sub && <ChevronDown className="w-3 h-3 opacity-70" />}
-              </button>
+              </Link>
 
               {item.sub && openIndex === idx && (
-                <div className="absolute left-0 top-full bg-white rounded-md shadow-lg min-w-[240px] py-2 z-50 border border-gray-100">
+                <div className="absolute left-0 top-full bg-white rounded-md shadow-lg min-w-[240px] max-h-[360px] overflow-y-auto py-2 z-50 border border-gray-100">
                   {item.sub.map((s, sIdx) => (
-                    <div
+                    <Link
                       key={sIdx}
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer transition-colors"
+                      href={s.href}
+                      onClick={() => setOpenIndex(null)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                     >
                       <span className="text-gray-400">{s.icon}</span>
                       <span>{s.label}</span>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               )}
@@ -220,39 +258,44 @@ export default function Navbar() {
         <div className="bg-[var(--primary)] w-full md:hidden max-h-[70vh] overflow-y-auto">
           {menuData.map((item, idx) => (
             <div key={idx} className="border-b border-white/10">
-              <button
-                className="w-full flex items-center justify-between gap-1 text-white text-sm font-medium px-4 py-3.5"
-                onClick={() =>
-                  item.sub
-                    ? setMobileSubOpen(mobileSubOpen === idx ? null : idx)
-                    : null
-                }
-              >
-                <span className="flex items-center gap-3">
+              <div className="flex items-center justify-between w-full text-white text-sm font-medium px-4 py-3.5">
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 flex-1"
+                >
                   {item.icon}
                   <span>{item.label}</span>
-                </span>
+                </Link>
                 {item.sub && (
-                  <span>
+                  <button
+                    onClick={() => setMobileSubOpen(mobileSubOpen === idx ? null : idx)}
+                    className="p-1 focus:outline-none"
+                  >
                     {mobileSubOpen === idx ? (
                       <ChevronUp className="w-4 h-4 opacity-70" />
                     ) : (
                       <ChevronDown className="w-4 h-4 opacity-70" />
                     )}
-                  </span>
+                  </button>
                 )}
-              </button>
+              </div>
 
               {item.sub && mobileSubOpen === idx && (
-                <div className="bg-white py-1">
+                <div className="bg-white py-1 max-h-60 overflow-y-auto">
                   {item.sub.map((s, sIdx) => (
-                    <div
+                    <Link
                       key={sIdx}
+                      href={s.href}
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setMobileSubOpen(null);
+                      }}
                       className="flex items-center gap-3 px-8 py-2.5 text-sm text-gray-700 border-b border-gray-50 last:border-0"
                     >
                       <span className="text-gray-400">{s.icon}</span>
                       <span>{s.label}</span>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               )}

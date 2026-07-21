@@ -4,16 +4,16 @@ import { getAllTripSlugs, getTripBySlug } from "@/data/trips";
 import EnquiryBar from "./EnquiryBar";
 import TripTabs from "./TripTabs";
 
-// Pre-render one page per trip at build time.
 export function generateStaticParams() {
   return getAllTripSlugs().map((slug) => ({ slug }));
 }
 
-// Set to false if you want unknown slugs to 404 instead of rendering on demand.
 export const dynamicParams = true;
 
-export function generateMetadata({ params }) {
-  const trip = getTripBySlug(params.slug);
+// 1. Made async and added await params
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
+  const trip = getTripBySlug(resolvedParams.slug);
   if (!trip) return {};
   return {
     title: `${trip.title} | ${trip.duration}`,
@@ -21,13 +21,15 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function TripPage({ params }) {
-  const trip = getTripBySlug(params.slug);
+// 2. Added await params in the main page component
+export default async function TripPage({ params }) {
+  const resolvedParams = await params;
+  const trip = getTripBySlug(resolvedParams.slug);
+  
   if (!trip) notFound();
 
   return (
     <main className="min-h-screen bg-gray-50 pb-16">
-      {/* Hero */}
       <div className="relative h-[38vh] min-h-[280px] w-full overflow-hidden">
         <Image
           src={trip.heroImage}
@@ -49,10 +51,7 @@ export default function TripPage({ params }) {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-8 -mt-8 relative z-10 space-y-6">
-        {/* Horizontal enquiry bar */}
         <EnquiryBar trip={trip} />
-
-        {/* Two column layout: tabs (left, smaller) + content (right, larger) */}
         <div className="pt-4">
           <TripTabs trip={trip} />
         </div>

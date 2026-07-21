@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const TABS = [
   { key: "itinerary", label: "Itinerary" },
@@ -13,90 +14,101 @@ export default function TripTabs({ trip }) {
   const [openDay, setOpenDay] = useState(1);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_2.2fr] gap-6">
-      {/* Left column: tab selector */}
-      <div className="flex lg:flex-col gap-2 lg:gap-3">
-        {TABS.map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key)}
-            className={`flex-1 lg:flex-none text-left rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
-              activeTab === tab.key
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-gray-200 text-gray-600 hover:border-gray-300 bg-white"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+    <div className="w-full space-y-6">
+      {/* Top Horizontal Navigation Bar */}
+      <div className="flex flex-wrap gap-2 sm:gap-0 bg-gray-100/70 p-1.5 rounded-2xl w-full">
+        {TABS.map((tab) => {
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`flex-1 min-w-[120px] text-center px-5 py-3 cursor-pointer text-sm font-semibold transition-all duration-200 ${
+                isActive
+                  ? "bg-[var(--primary)] text-white shadow-md shadow-[var(--primary)]/20"
+                  : "bg-[var(--primary)]/10 text-gray-600 hover:text-gray-900 hover:-[var(--primary)]/30"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Right column: content */}
-      <div className="min-w-0">
+      {/* Full Width Content Area */}
+      <div className="w-full">
         {activeTab === "itinerary" && (
           <div className="space-y-3">
-            <h2 className="text-lg font-bold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">
               Itinerary Breakdown
             </h2>
-            {trip.itinerary.map((day) => {
+            {trip?.itinerary?.map((day) => {
               const isOpen = openDay === day.day;
               return (
                 <div
                   key={day.day}
-                  className={`rounded-xl border overflow-hidden transition-colors ${
-                    isOpen
-                      ? "border-primary/40 bg-primary/5"
-                      : "border-gray-200 bg-gray-50"
-                  }`}
+                  className="rounded-2xl bg-gray-50/80 overflow-hidden"
                 >
                   <button
                     onClick={() => setOpenDay(isOpen ? 0 : day.day)}
-                    className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left"
+                    className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="rounded-full border border-primary/40 px-3 py-1 text-xs font-semibold text-primary shrink-0">
+                      <span className="rounded-full bg-[var(--primary)]/10 px-3.5 py-1 text-xs font-bold text-[var(--primary)] shrink-0">
                         Day {day.day}
                       </span>
-                      <span className="text-sm font-semibold text-gray-800">
+                      <span className="text-base font-bold text-gray-800">
                         {day.title}
                       </span>
                     </span>
-                    <span
-                      className={`text-primary transition-transform shrink-0 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                    <motion.span
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.25, ease: "easeInOut" }}
+                      className="text-[var(--primary)] shrink-0 font-bold text-lg"
                     >
                       ▾
-                    </span>
+                    </motion.span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-4 pb-4">
-                      {day.meals && day.meals.length > 0 && (
-                        <div className="mb-3 flex flex-wrap gap-2">
-                          {day.meals.map((meal) => (
-                            <span
-                              key={meal}
-                              className="rounded-full bg-primary text-white text-xs font-medium px-3 py-1"
-                            >
-                              {meal}
-                            </span>
-                          ))}
+                  {/* Smooth Accordion Expansion */}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="content"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-6 pb-6 pt-1">
+                          {day.meals && day.meals.length > 0 && (
+                            <div className="mb-4 flex flex-wrap gap-2">
+                              {day.meals.map((meal) => (
+                                <span
+                                  key={meal}
+                                  className="rounded-full bg-[var(--primary)] text-white text-xs font-medium px-3.5 py-1"
+                                >
+                                  {meal}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <ul className="space-y-3">
+                            {day.points?.map((point, i) => (
+                              <li
+                                key={i}
+                                className="text-sm sm:text-base text-gray-700 flex gap-3 leading-relaxed"
+                              >
+                                <span className="text-[var(--primary)] font-bold shrink-0">•</span>
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                      )}
-                      <ul className="space-y-2">
-                        {day.points.map((point, i) => (
-                          <li
-                            key={i}
-                            className="text-sm text-gray-700 flex gap-2"
-                          >
-                            <span className="text-primary">•</span>
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -105,31 +117,31 @@ export default function TripTabs({ trip }) {
 
         {activeTab === "inclusions" && (
           <div>
-            <h2 className="text-lg font-bold text-gray-900 mb-4">
+            <h2 className="text-xl font-bold text-gray-900 mb-6">
               What&apos;s In The Package?
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <h3 className="text-sm font-semibold text-primary mb-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-emerald-50/60 p-6 rounded-2xl">
+                <h3 className="text-base font-bold text-emerald-800 mb-4">
                   Included
                 </h3>
-                <ul className="space-y-2">
-                  {trip.included.map((item, i) => (
-                    <li key={i} className="text-sm text-gray-700 flex gap-2">
-                      <span className="text-primary shrink-0">✓</span>
+                <ul className="space-y-3">
+                  {trip?.included?.map((item, i) => (
+                    <li key={i} className="text-sm sm:text-base text-gray-700 flex gap-3">
+                      <span className="text-emerald-600 font-bold shrink-0">✓</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div>
-                <h3 className="text-sm font-semibold text-red-500 mb-3">
+              <div className="bg-rose-50/60 p-6 rounded-2xl">
+                <h3 className="text-base font-bold text-rose-800 mb-4">
                   Not Included
                 </h3>
-                <ul className="space-y-2">
-                  {trip.notIncluded.map((item, i) => (
-                    <li key={i} className="text-sm text-gray-700 flex gap-2">
-                      <span className="text-red-500 shrink-0">✕</span>
+                <ul className="space-y-3">
+                  {trip?.notIncluded?.map((item, i) => (
+                    <li key={i} className="text-sm sm:text-base text-gray-700 flex gap-3">
+                      <span className="text-rose-500 font-bold shrink-0">✕</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -141,12 +153,12 @@ export default function TripTabs({ trip }) {
 
         {activeTab === "notes" && (
           <div>
-            <h2 className="text-lg font-bold text-gray-900 mb-4">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">
               Important Notes
             </h2>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-              <p className="text-sm leading-relaxed text-gray-700 whitespace-pre-line">
-                {trip.notes}
+            <div className="rounded-2xl bg-gray-50/80 p-6">
+              <p className="text-sm sm:text-base leading-relaxed text-gray-700 whitespace-pre-line">
+                {trip?.notes}
               </p>
             </div>
           </div>

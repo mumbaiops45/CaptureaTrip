@@ -3,46 +3,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { Globe, Plane, MapPin, Car, ChevronLeft, ChevronRight } from "lucide-react";
 import { convertToSlug } from "./utils";
-
-const destinationsData = [  
-  // --- DOMESTIC & WEEKEND COMBINATIONS ---
-  { name: "Ladakh", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: false },
-  { name: "Spiti Valley", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: true },
-  { name: "Andaman", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: false },
-  { name: "Tawang", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: false },
-  { name: "Himachal Pradesh", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: true },
-  { name: "Manali", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: true },
-  { name: "Kerala", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: false },
-  { name: "Uttarakhand", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: true },
-  { name: "Rajasthan", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: true },
-  { name: "Meghalaya", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: false },
-  { name: "Kashmir", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: false, isDomestic: true, isWeekend: false },
-
-  // --- STRICTLY INTERNATIONAL ---
-  { name: "Spain with Ibiza", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Japan", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Vietnam", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Bali", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Thailand", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Sri Lanka", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Nepal", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Bhutan", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Europe", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Maldives", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Singapore", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Almaty", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Egypt", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Northern Lights", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Georgia", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Cambodia", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Malaysia", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Baku", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Oman", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Philippines", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-  { name: "Dubai", image: "/destination/ladakh-tour-packages-webp-6a43d45224-1769857735204.webp", isInternational: true, isDomestic: false, isWeekend: false },
-];
-
-
+import { destinationsMeta } from "@/data/trips";
 
 export default function ExploreDestinations() {
   const [activeTab, setActiveTab] = useState("all");
@@ -52,7 +13,7 @@ export default function ExploreDestinations() {
   const startX = useRef(0);
   const scrollLeft = useRef(0);
 
-  const filteredDestinations = destinationsData.filter((dest) => {
+  const filteredDestinations = destinationsMeta.filter((dest) => {
     if (activeTab === "international") return dest.isInternational;
     if (activeTab === "domestic") return dest.isDomestic;
     if (activeTab === "weekend") return dest.isWeekend;
@@ -145,7 +106,6 @@ export default function ExploreDestinations() {
         >
           <div className="flex gap-8 px-2">
             {filteredDestinations.map((destination, index) => (
-              // Dynamic Next.js Link added here 
               <Link
                 key={index}
                 href={`/destinations/${convertToSlug(destination.name)}`}

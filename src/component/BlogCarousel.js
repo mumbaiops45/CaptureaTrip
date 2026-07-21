@@ -73,7 +73,7 @@ export default function BlogCarousel() {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 py-12 relative group/section select-none">
+    <section className="w-full max-w-7xl mx-auto px-14 py-12 relative group/section select-none">
       
       {/* Header with Left Accent Border */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">

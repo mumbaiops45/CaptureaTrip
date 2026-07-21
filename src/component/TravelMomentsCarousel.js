@@ -47,7 +47,7 @@ export default function TravelMomentsCarousel() {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 py-16 relative group/section">
+    <section className="w-full max-w-7xl mx-auto px-14 py-16 relative group/section">
       {/* Title Area matched to Primary Identity Theme */}
       <div className="mb-8">
         <h2 className="text-2xl md:text-3xl font-black tracking-tight flex items-center gap-2">
