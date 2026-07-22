@@ -1,25 +1,25 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { 
-  Users, 
-  Tag, 
-  Compass, 
-  Briefcase, 
-  Car, 
-  Globe, 
-  Info, 
-  Plane, 
-  Home, 
-  Sparkles, 
-  Bike, 
-  Milestone, 
-  Heart, 
-  Smile, 
-  Mountain, 
-  School, 
-  Building, 
-  Newspaper, 
+import {
+  Users,
+  Tag,
+  Compass,
+  Briefcase,
+  Car,
+  Globe,
+  Info,
+  Plane,
+  Home,
+  Sparkles,
+  Bike,
+  Milestone,
+  Heart,
+  Smile,
+  Mountain,
+  School,
+  Building,
+  Newspaper,
   Star,
   Search,
   Phone,
@@ -30,33 +30,21 @@ import {
   ChevronUp,
   MapPin
 } from "lucide-react";
+import { destinationsMeta } from "@/data/trips";
+import { convertToSlug } from "@/component/utils";
 
-// Helper function to create URL slugs
-const convertToSlug = (text) => text.toLowerCase().replace(/\s+/g, "-");
-
-// Unique destinations extracted from your trips array
-const destinations = [
-  "Singapore",
-  "Almaty",
-  "Egypt",
-  "Northern Lights",
-  "Georgia",
-  "Cambodia",
-  "Malaysia",
-  "Baku",
-  "Oman",
-  "Philippines",
-  "Dubai"
-];
+// Fallback target when there's no dedicated page yet — jumps to the
+// home page's Explore Destinations section, pre-filtered by category.
+const exploreFallback = (category) => `/#explore-destinations?category=${category}`;
 
 const menuData = [
   {
     label: "Group Trips",
     icon: <Users className="w-4 h-4" />,
-    href: "/group-trips",
+    href: exploreFallback("all"),
     sub: [
-      { label: "International Trips", icon: <Plane className="w-4 h-4" />, href: "/group-trips/international" },
-      { label: "Domestic Trips", icon: <Home className="w-4 h-4" />, href: "/group-trips/domestic" },
+      { label: "International Trips", icon: <Plane className="w-4 h-4" />, href: exploreFallback("international") },
+      { label: "Domestic Trips", icon: <Home className="w-4 h-4" />, href: exploreFallback("domestic") },
     ],
   },
   {
@@ -64,7 +52,7 @@ const menuData = [
     icon: <Tag className="w-4 h-4" />,
     href: "/deals",
     sub: [
-      { label: "Northern Lights Early Bird", icon: <Sparkles className="w-4 h-4" />, href: "/deals/northern-lights-early-bird" }
+      { label: "Northern Lights Early Bird", icon: <Sparkles className="w-4 h-4" />, href: "/destinations/northern-lights" },
     ],
   },
   {
@@ -82,18 +70,20 @@ const menuData = [
   {
     label: "Upcoming Group Trips",
     icon: <Briefcase className="w-4 h-4" />,
-    href: "/upcoming-trips",
-    // Dynamically maps destination routes
-    sub: destinations.map((dest) => ({
-      label: dest,
+    href: exploreFallback("all"),
+    // Pulled live from data/trips.js — always matches a real
+    // /destinations/[slug] page, and stays in sync automatically
+    // whenever destinationsMeta changes.
+    sub: destinationsMeta.map((dest) => ({
+      label: dest.name,
       icon: <MapPin className="w-4 h-4" />,
-      href: `/destinations/${convertToSlug(dest)}`,
+      href: `/destinations/${convertToSlug(dest.name)}`,
     })),
   },
   {
     label: "Weekend Trip",
     icon: <Car className="w-4 h-4" />,
-    href: "/weekend-trips",
+    href: exploreFallback("weekend"),
     sub: null,
   },
   {
@@ -101,8 +91,8 @@ const menuData = [
     icon: <Globe className="w-4 h-4" />,
     href: "/customised-trips",
     sub: [
-      { label: "International Trips", icon: <Plane className="w-4 h-4" />, href: "/customised-trips/international" },
-      { label: "Domestic Trips", icon: <Home className="w-4 h-4" />, href: "/customised-trips/domestic" },
+      { label: "International Trips", icon: <Plane className="w-4 h-4" />, href: exploreFallback("international") },
+      { label: "Domestic Trips", icon: <Home className="w-4 h-4" />, href: exploreFallback("domestic") },
       { label: "Corporate Trips", icon: <School className="w-4 h-4" />, href: "/customised-trips/corporate" },
     ],
   },
@@ -159,8 +149,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 px-4 py-3">
           {/* Logo */}
           <div className="flex items-center shrink-0">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="text-2xl font-extrabold tracking-tight text-[var(--primary)] select-none hover:opacity-90 transition-opacity"
             >
               Smira Club
@@ -185,7 +175,7 @@ export default function Navbar() {
               <Phone className="w-4 h-4 text-gray-600" />
               <span>+91 98765 43210</span>
             </div>
-            
+
             <button className="bg-[var(--primary)] text-white text-sm font-semibold px-4 py-2 rounded-md flex items-center gap-2 hover:brightness-95 transition-all">
               <User className="w-4 h-4" />
               <span>Login</span>
